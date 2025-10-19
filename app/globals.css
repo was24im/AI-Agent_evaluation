@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========= Root Theme Variables ========= */
+:root {
+  --background-light: 245, 247, 250;
+  --background-dark: 15, 23, 42;
+  --foreground-light: 17, 24, 39;
+  --foreground-dark: 241, 245, 249;
+  --primary: 99, 102, 241; /* Indigo-500 */
+  --accent: 236, 72, 153;  /* Pink-500 */
+  --radius: 1.25rem;
+}
+
+/* ========= Global Reset & Body ========= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-sans antialiased;
+  color: rgb(var(--foreground-light));
+  background: linear-gradient(
+    to bottom right,
+    rgb(var(--background-light)),
+    rgb(255, 255, 255)
+  );
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========= Glassmorphic Containers ========= */
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* ========= Typography Enhancements ========= */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-semibold tracking-tight text-gray-900;
+}
+
+p {
+  @apply leading-relaxed text-gray-700;
+}
+
+/* ========= Custom Scrollbar ========= */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(240, 240, 240, 0.6);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgb(var(--primary)), rgb(var(--accent)));
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgb(var(--accent)), rgb(var(--primary)));
+}
+
+/* ========= Link Hover Effect ========= */
+a {
+  @apply transition-colors duration-300 text-indigo-600;
+}
+
+a:hover {
+  color: rgb(var(--accent));
+}
+
+/* ========= Selection ========= */
+::selection {
+  background: rgba(var(--primary), 0.2);
+  color: rgb(var(--foreground-light));
+}
+
+/* ========= Dark Mode ========= */
+@media (prefers-color-scheme: dark) {
+  body {
+    color: rgb(var(--foreground-dark));
+    background: radial-gradient(
+      circle at top left,
+      rgb(var(--background-dark)),
+      rgb(3, 7, 18)
+    );
+  }
+
+  .glass {
+    background: rgba(17, 25, 40, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(30, 41, 59, 0.6);
+  }
+}
